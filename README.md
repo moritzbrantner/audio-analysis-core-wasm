@@ -31,11 +31,15 @@ const metrics = await captureMetrics(samples, 16_000, 1);
 The API (`init`, `packageSurface`, `runOperation`, `captureMetrics`) and `index.d.ts` are those of
 `packages/audio-analysis-core-wasm` at the pinned audio-analysis commit. See its README for the
 `captureMetrics` semantics. The `.wasm` is inlined into the JS module, so browser bundlers need no
-extra asset handling.
+extra asset handling. Runtimes with `Uint8Array.fromBase64` decode directly into the byte array.
+Older browsers use `atob` and a preallocated array. Both paths are checked against the same module.
 
 ## Pin and update flow
 
 `package.json` `audioAnalysis.commit` names the exact audio-analysis revision that is built:
+
+The build uses the upstream `Cargo.lock` with `--locked` and rejects lockfile changes during
+wasm-pack metadata resolution. Fix a stale lockfile upstream before updating the pin.
 
 1. Change the API, Rust source or fixtures in moritzbrantner/audio-analysis and merge there.
 2. In this repository, set `audioAnalysis.commit` to that merged commit and open a PR. If the
