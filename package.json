@@ -6,7 +6,7 @@
   "type": "module",
   "audioAnalysis": {
     "repository": "https://github.com/moritzbrantner/audio-analysis",
-    "commit": "dca689df38ac33288f2f6a3b57daac42fd702771"
+    "commit": "2e358ba7172c6f285e4112335df3209b4dcb6350"
   },
   "main": "./index.js",
   "types": "./index.d.ts",
